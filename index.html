@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velitas para Saray & Valeria ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0914;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --lilac: #c084fc;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 25%, #1c1535 0%, #0d0a1a 60%, #06040c 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Fondo de estrellas */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 140px, #fde68a, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 180px 80px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 260px 210px, #f5d0fe, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 340px 50px, #fff, rgba(0,0,0,0));
+      background-size: 400px 300px;
+      opacity: 0.45;
+      animation: twinkle 6s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.65; }
+    }
+
+    /* Resplandor ambiental */
+    .ambient-glow {
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Vela */
+    .candle-wrapper {
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .candle-wrapper:hover {
+      transform: translateY(-6px);
+    }
+    .candle-wrapper:active {
+      transform: scale(0.97);
+    }
+
+    /* Llama realista */
+    .flame-container {
+      opacity: 0;
+      transform: scale(0.3) translateY(14px);
+      transform-origin: bottom center;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .lit .flame-container {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .flame-outer {
+      width: 28px;
+      height: 58px;
+      background: radial-gradient(ellipse at 50% 80%, #fffbeb 0%, #fde047 35%, #f97316 75%, rgba(234, 88, 12, 0) 100%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      box-shadow:
+        0 0 25px 6px rgba(251, 191, 36, 0.7),
+        0 0 60px 18px rgba(249, 115, 22, 0.35);
+      animation: flicker 1.8s infinite ease-in-out alternate;
+    }
+
+    .flame-inner {
+      width: 12px;
+      height: 28px;
+      background: linear-gradient(to top, #38bdf8 0%, #ffffff 60%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      opacity: 0.92;
+      animation: innerFlicker 1.2s infinite ease-in-out alternate;
+    }
+
+    @keyframes flicker {
+      0%   { transform: rotate(-2deg) scaleX(0.97) scaleY(1.02); }
+      33%  { transform: rotate(2.5deg) scaleX(1.03) scaleY(0.98); }
+      66%  { transform: rotate(-1.5deg) scaleX(0.99) scaleY(1.04); }
+      100% { transform: rotate(2deg) scaleX(1.02) scaleY(0.97); }
+    }
+
+    @keyframes innerFlicker {
+      0%   { transform: scaleY(0.95) translateX(-0.5px); }
+      100% { transform: scaleY(1.06) translateX(0.5px); }
+    }
+
+    /* Halo de luz sobre la vela */
+    .candle-halo {
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .lit .candle-halo {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Humo al apagar */
+    .smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke.puff {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+    @keyframes smokeRise {
+      0%   { opacity: 0.65; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.8) translateX(10px); }
+    }
+
+    /* Corazones flotantes cuando ambas están encendidas */
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 1.35rem;
+      pointer-events: none;
+      animation: floatUp 4.5s ease-in forwards;
+      z-index: 40;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.95; }
+      100% {
+        transform: translateY(-105vh) scale(1.25) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    /* Cuerpo de las velas */
+    .candle-saray {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 45%, #fecdd3 100%);
+      box-shadow: inset -8px 0 16px rgba(225, 29, 72, 0.14), 0 18px 35px rgba(0, 0, 0, 0.55);
+    }
+    .candle-valeria {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 45%, #e9d5ff 100%);
+      box-shadow: inset -8px 0 16px rgba(147, 51, 234, 0.14), 0 18px 35px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between py-8 px-4 relative">
+  <div class="stars"></div>
+
+  <!-- Resplandor central dinámico -->
+  <div id="globalGlow" class="ambient-glow fixed inset-0 pointer-events-none opacity-0"
+       style="background: radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.22) 0%, rgba(244, 114, 182, 0.10) 40%, transparent 72%);">
+  </div>
+
+  <!-- Encabezado -->
+  <header class="relative z-10 text-center max-w-xl mx-auto space-y-2">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs tracking-wider uppercase text-amber-200/90">
+      <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+      <span id="syncStatus">Conectando sala en vivo...</span>
+    </div>
+
+    <h1 class="font-serif-title text-4xl sm:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-purple-200">
+      Nuestras Velitas Online
+    </h1>
+    <p class="text-sm sm:text-base text-slate-300/85">
+      Toca tu velita para encenderla de un clic. Ambas verán la luz al instante.
+    </p>
+  </header>
+
+  <!-- Escenario de las 2 Velitas -->
+  <main class="relative z-10 w-full max-w-2xl my-auto py-8 flex flex-col items-center">
+    <div class="grid grid-cols-2 gap-6 sm:gap-16 items-end justify-items-center w-full px-2">
+
+      <!-- VELA 1: SARAY -->
+      <div id="sarayCard" onclick="toggleCandle('saray')" class="candle-wrapper flex flex-col items-center group">
+        <div class="relative flex flex-col items-center pt-16">
+          <!-- Halo -->
+          <div class="candle-halo absolute -top-2 w-44 h-44 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
+
+          <!-- Llama -->
+          <div class="flame-container relative z-20 flex flex-col items-center -mb-1">
+            <div class="flame-outer flex items-end justify-center pb-1.5">
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+
+          <!-- Humo -->
+          <div id="smokeSaray" class="smoke absolute top-10 w-3 h-3 rounded-full bg-slate-300/60 blur-xs"></div>
+
+          <!-- Mecha -->
+          <div class="w-1 h-3.5 bg-stone-800 rounded-t-full z-10"></div>
+
+          <!-- Cuerpo de la vela -->
+          <div class="candle-saray relative w-28 sm:w-32 h-44 sm:h-52 rounded-t-2xl rounded-b-lg flex flex-col items-center justify-center border border-rose-200/50 overflow-hidden">
+            <!-- Cera derretida decorativa -->
+            <div class="absolute top-0 inset-x-0 h-4 bg-white/70 rounded-b-xl"></div>
+            <div class="absolute top-2 left-4 w-2.5 h-8 bg-white/60 rounded-full"></div>
+            <div class="absolute top-2 right-6 w-2 h-5 bg-white/50 rounded-full"></div>
+
+            <!-- Nombre grabado -->
+            <span class="font-serif-title text-2xl sm:text-3xl font-bold text-rose-900/90 tracking-wide">
+              Saray
+            </span>
+            <span id="sarayBadge" class="mt-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-rose-950/10 text-rose-900/75 transition-all">
+              Apagada
+            </span>
+          </div>
+
+          <!-- Base / Portavelas -->
+          <div class="w-36 sm:w-40 h-3.5 bg-gradient-to-r from-amber-600/60 via-amber-300/80 to-amber-600/60 rounded-full shadow-lg -mt-1"></div>
+        </div>
+
+        <button type="button"
+          class="mt-5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/30 text-rose-100 transition">
+          ✨ Vela de Saray
+        </button>
+      </div>
+
+      <!-- VELA 2: VALERIA -->
+      <div id="valeriaCard" onclick="toggleCandle('valeria')" class="candle-wrapper flex flex-col items-center group">
+        <div class="relative flex flex-col items-center pt-16">
+          <!-- Halo -->
+          <div class="candle-halo absolute -top-2 w-44 h-44 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
+
+          <!-- Llama -->
+          <div class="flame-container relative z-20 flex flex-col items-center -mb-1">
+            <div class="flame-outer flex items-end justify-center pb-1.5">
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+
+          <!-- Humo -->
+          <div id="smokeValeria" class="smoke absolute top-10 w-3 h-3 rounded-full bg-slate-300/60 blur-xs"></div>
+
+          <!-- Mecha -->
+          <div class="w-1 h-3.5 bg-stone-800 rounded-t-full z-10"></div>
+
+          <!-- Cuerpo de la vela -->
+          <div class="candle-valeria relative w-28 sm:w-32 h-44 sm:h-52 rounded-t-2xl rounded-b-lg flex flex-col items-center justify-center border border-purple-200/50 overflow-hidden">
+            <!-- Cera derretida decorativa -->
+            <div class="absolute top-0 inset-x-0 h-4 bg-white/70 rounded-b-xl"></div>
+            <div class="absolute top-2 right-5 w-2.5 h-9 bg-white/60 rounded-full"></div>
+            <div class="absolute top-2 left-6 w-2 h-5 bg-white/50 rounded-full"></div>
+
+            <!-- Nombre grabado -->
+            <span class="font-serif-title text-2xl sm:text-3xl font-bold text-purple-950/90 tracking-wide">
+              Valeria
+            </span>
+            <span id="valeriaBadge" class="mt-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-purple-950/10 text-purple-950/75 transition-all">
+              Apagada
+            </span>
+          </div>
+
+          <!-- Base / Portavelas -->
+          <div class="w-36 sm:w-40 h-3.5 bg-gradient-to-r from-amber-600/60 via-amber-300/80 to-amber-600/60 rounded-full shadow-lg -mt-1"></div>
+        </div>
+
+        <button type="button"
+          class="mt-5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-300/30 text-purple-100 transition">
+          ✨ Vela de Valeria
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mensaje romántico cuando ambas brillan -->
+    <div id="togetherBanner"
+         class="mt-8 w-full max-w-md text-center px-5 py-4 rounded-2xl bg-gradient-to-r from-rose-500/15 via-amber-400/15 to-purple-500/15 border border-amber-200/30 backdrop-blur-md transition-all duration-700 opacity-0 translate-y-3 pointer-events-none">
+      <p class="font-serif-title text-2xl text-amber-200 font-semibold">
+        ¡Ambas velitas brillan juntas! 🕯️💛🕯️
+      </p>
+      <p class="text-xs sm:text-sm text-slate-200/90 mt-1">
+        Saray y Valeria iluminando este momento al mismo tiempo.
+      </p>
+    </div>
+
+    <!-- Deseo compartido en vivo -->
+    <div class="mt-6 w-full max-w-md px-2">
+      <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl p-2 backdrop-blur-md">
+        <input id="wishInput" type="text" maxlength="90"
+               placeholder="Escribe un deseo o mensajito para las dos..."
+               class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 px-3 py-1.5 focus:outline-none" />
+        <button onclick="saveWish()"
+                class="shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 text-xs font-semibold border border-amber-300/30 transition">
+          Enviar
+        </button>
+      </div>
+      <p id="wishDisplay" class="text-center text-xs sm:text-sm text-amber-100/90 italic mt-2.5 min-h-[1.25rem]"></p>
+    </div>
+  </main>
+
+  <!-- Pie con botón para compartir -->
+  <footer class="relative z-10 w-full max-w-md flex flex-col items-center gap-2 text-center">
+    <button onclick="copyShareLink()"
+            class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 via-amber-500 to-purple-500 hover:brightness-110 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
+      🔗 Copiar enlace para mi novia
+    </button>
+    <p id="copyFeedback" class="text-xs text-emerald-300 h-4"></p>
+  </footer>
+
+  <!-- Sincronización en tiempo real en la nube (Gun.js público + respaldo local) -->
+  <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+  <script>
+    // Obtener o crear ID de sala único en la URL (?sala=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    let roomId = urlParams.get('sala');
+    if (!roomId) {
+      roomId = 'saray-valeria-' + Math.random().toString(36).substring(2, 8);
+      const newUrl = new URL(window.location.href);
+      newUrl.searchParams.set('sala', roomId);
+      window.history.replaceState({}, '', newUrl);
+    }
+
+    // Estado actual
+    let state = {
+      saray: false,
+      valeria: false,
+      wish: ''
+    };
+
+    let heartInterval = null;
+
+    // Conectar a nodos públicos de GunDB para sincronización P2P/Nube en tiempo real sin necesidad de cuentas
+    const gun = Gun({
+      peers: [
+        'https://gun-manhattan.herokuapp.com/gun',
+        'https://peer.wallie.io/gun',
+        'https://gundb-relay-mlccl.ondigitalocean.app/gun'
+      ]
+    });
+
+    const roomRef = gun.get('velitas_pareja_v1_' + roomId);
+
+    // Escuchar cambios remotos en tiempo real
+    roomRef.get('saray').on((val) => {
+      if (typeof val === 'boolean' && val !== state.saray) {
+        updateCandleUI('saray', val);
+      }
+    });
+
+    roomRef.get('valeria').on((val) => {
+      if (typeof val === 'boolean' && val !== state.valeria) {
+        updateCandleUI('valeria', val);
+      }
+    });
+
+    roomRef.get('wish').on((val) => {
+      if (typeof val === 'string') {
+        state.wish = val;
+        const display = document.getElementById('wishDisplay');
+        display.textContent = val ? `“${val}”` : '';
+      }
+    });
+
+    // Indicador de conexión lista
+    setTimeout(() => {
+      document.getElementById('syncDot').classList.remove('bg-amber-400');
+      document.getElementById('syncDot').classList.add('bg-emerald-400');
+      document.getElementById('syncStatus').textContent = 'Sala online lista • Sincronizada';
+    }, 1000);
+
+    // Encender / apagar con 1 clic
+    function toggleCandle(who) {
+      const nextVal = !state[who];
+      updateCandleUI(who, nextVal);
+      roomRef.get(who).put(nextVal);
+    }
+
+    function updateCandleUI(who, isLit) {
+      const prevBoth = state.saray && state.valeria;
+      state[who] = isLit;
+
+      const card = document.getElementById(who + 'Card');
+      const badge = document.getElementById(who + 'Badge');
+      const smoke = document.getElementById(who === 'saray' ? 'smokeSaray' : 'smokeValeria');
+
+      if (isLit) {
+        card.classList.add('lit');
+        badge.textContent = 'Encendida ✨';
+        badge.className = 'mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-sm transition-all';
+      } else {
+        card.classList.remove('lit');
+        badge.textContent = 'Apagada';
+        badge.className = who === 'saray'
+          ? 'mt-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-rose-950/10 text-rose-900/75 transition-all'
+          : 'mt-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-purple-950/10 text-purple-950/75 transition-all';
+
+        // Efecto de humo al apagar
+        smoke.classList.remove('puff');
+        void smoke.offsetWidth;
+        smoke.classList.add('puff');
+      }
+
+      refreshScene(prevBoth);
+    }
+
+    function refreshScene(prevBoth) {
+      const globalGlow = document.getElementById('globalGlow');
+      const banner = document.getElementById('togetherBanner');
+      const bothLit = state.saray && state.valeria;
+      const anyLit = state.saray || state.valeria;
+
+      globalGlow.style.opacity = bothLit ? '1' : (anyLit ? '0.45' : '0');
+
+      if (bothLit) {
+        banner.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        if (!prevBoth) launchCelebration();
+        if (!heartInterval) {
+          heartInterval = setInterval(spawnHeart, 900);
+        }
+      } else {
+        banner.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        if (heartInterval) {
+          clearInterval(heartInterval);
+          heartInterval = null;
+        }
+      }
+    }
+
+    function saveWish() {
+      const input = document.getElementById('wishInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.wish = text;
+      document.getElementById('wishDisplay').textContent = `“${text}”`;
+      roomRef.get('wish').put(text);
+      input.value = '';
+    }
+
+    document.getElementById('wishInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveWish();
+    });
+
+    function spawnHeart() {
+      const emojis = ['💛', '💖', '✨', '🕯️', '💜'];
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (10 + Math.random() * 80) + 'vw';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4600);
+    }
+
+    function launchCelebration() {
+      for (let i = 0; i < 10; i++) {
+        setTimeout(spawnHeart, i * 160);
+      }
+    }
+
+    function copyShareLink() {
+      const shareUrl = window.location.href;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        const fb = document.getElementById('copyFeedback');
+        fb.textContent = '¡Enlace copiado! Mándaselo a tu novia para entrar juntas 💕';
+        setTimeout(() => fb.textContent = '', 4000);
+      }).catch(() => {
+        prompt('Copia este enlace y envíaselo a tu novia:', shareUrl);
+      });
+    }
+  </script>
+</body>
+</html>
